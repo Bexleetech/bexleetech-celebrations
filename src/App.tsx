@@ -1,7 +1,12 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Route, Routes, useNavigate } from 'react-router-dom'
+import {
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
 
 import Studio from './pages/studio'
 import Greeting from './pages/Greeting'
@@ -21,11 +26,14 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 
+const SITE_URL =
+  'https://bexleetech-celebration.beckhamnuwamanya.workers.dev'
+
 const occasions = [
   {
     id: 'birthday',
     title: 'Birthdays',
-    description: "Make their special day unforgettable.",
+    description: 'Make their special day unforgettable.',
     icon: Cake,
   },
   {
@@ -81,6 +89,66 @@ const steps = [
   },
 ]
 
+function RouteSEO() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const isHome = pathname === '/'
+    const isAdmin =
+      pathname === '/admin' || pathname.startsWith('/admin/')
+
+    let pageTitle = 'BexleeTech Celebrations'
+    let robotsContent = 'noindex, follow'
+
+    if (isHome) {
+      pageTitle =
+        'BexleeTech Celebrations | Personalised Digital Greetings'
+      robotsContent = 'index, follow, max-image-preview:large'
+    } else if (pathname === '/create') {
+      pageTitle =
+        'Create a Personalised Greeting | BexleeTech Celebrations'
+    } else if (pathname.startsWith('/greeting/')) {
+      pageTitle =
+        'Your Personalised Greeting | BexleeTech Celebrations'
+    } else if (isAdmin) {
+      pageTitle = 'Administrator | BexleeTech Celebrations'
+      robotsContent = 'noindex, nofollow'
+    }
+
+    document.title = pageTitle
+
+    let robots = document.querySelector(
+      'meta[name="robots"]'
+    ) as HTMLMetaElement | null
+
+    if (!robots) {
+      robots = document.createElement('meta')
+      robots.name = 'robots'
+      document.head.appendChild(robots)
+    }
+
+    robots.content = robotsContent
+
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    ) as HTMLLinkElement | null
+
+    if (isHome) {
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.rel = 'canonical'
+        document.head.appendChild(canonical)
+      }
+
+      canonical.href = `${SITE_URL}/`
+    } else if (canonical) {
+      canonical.remove()
+    }
+  }, [pathname])
+
+  return null
+}
+
 function HomePage() {
   const navigate = useNavigate()
   const [selectedOccasion, setSelectedOccasion] =
@@ -105,7 +173,11 @@ function HomePage() {
     <div className="home-page">
       <header className="container">
         <nav className="navbar">
-          <a href="/" className="brand" aria-label="BexleeTech Celebrations home">
+          <a
+            href="/"
+            className="brand"
+            aria-label="BexleeTech Celebrations home"
+          >
             <div className="brand-mark">B</div>
             <div>
               Bexlee<span>Tech</span>
@@ -316,14 +388,18 @@ function HomePage() {
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/create" element={<Studio />} />
-      <Route path="/greeting/:shareCode" element={<Greeting />} />
-      <Route path="/admin" element={<Admin />} />
-      <Route path="/admin/login" element={<Admin />} />
-      <Route path="*" element={<HomePage />} />
-    </Routes>
+    <>
+      <RouteSEO />
+
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/create" element={<Studio />} />
+        <Route path="/greeting/:shareCode" element={<Greeting />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/admin/login" element={<Admin />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </>
   )
 }
 
