@@ -1,0 +1,1687 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   BEXLEETECH CELEBRATIONS — GLOBAL
+========================================= */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eaf0fa;
+  background: #080e1b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --bg: #080e1b;
+  --surface: #101a2c;
+  --blue: #38bdf8;
+  --blue-light: #7dd3fc;
+  --gold: #e9c982;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #38bdf8;
+  color: #08111f;
+}
+
+/* =========================================
+   HOMEPAGE
+========================================= */
+
+.home-page {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 5%, rgba(56, 189, 248, .08), transparent 32%),
+    radial-gradient(ellipse at 10% 55%, rgba(233, 201, 130, .035), transparent 35%),
+    #080e1b;
+}
+
+.container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.navbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(148, 163, 184, .12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #061323;
+  font-size: 22px;
+  font-weight: 900;
+  box-shadow: 0 5px 22px rgba(56, 189, 248, .2);
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+.brand-subtitle {
+  display: block;
+  margin-top: 2px;
+  color: var(--gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2.3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  color: #b4c0d2;
+  font-size: 14px;
+}
+
+.nav-links a {
+  transition: color .2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+.nav-cta,
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: linear-gradient(110deg, #38bdf8, #60a5fa);
+  color: #061323;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-size: 14px;
+  font-weight: 750;
+  transition: .2s ease;
+}
+
+.nav-cta:hover,
+.primary-btn:hover {
+  background: linear-gradient(110deg, #7dd3fc, #93c5fd);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, .16);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 115px 0 105px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  top: -240px;
+  right: -120px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, .12);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  bottom: -220px;
+  left: 10%;
+  border-radius: 50%;
+  background: rgba(233, 201, 130, .07);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, .09);
+  border: 1px solid rgba(56, 189, 248, .2);
+  padding: 8px 13px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 27px 0 22px;
+  font-size: clamp(45px, 6.5vw, 76px);
+  line-height: 1.06;
+  letter-spacing: -3.8px;
+  font-weight: 850;
+  color: #f8fafc;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #e9c982);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  max-width: 590px;
+  color: #a3b2c8;
+  line-height: 1.85;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 19px;
+  font-size: 14px;
+  background: rgba(15, 23, 42, .5);
+  transition: .2s ease;
+}
+
+.secondary-btn:hover {
+  border-color: #38bdf8;
+  color: #7dd3fc;
+  transform: translateY(-1px);
+}
+
+.hero-note {
+  margin-top: 24px;
+  color: #8292a9;
+  font-size: 12px;
+}
+
+/* Homepage sections */
+
+.section {
+  padding: 72px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin: 0 auto 38px;
+  max-width: 700px;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 4vw, 39px);
+  letter-spacing: -1.4px;
+  margin: 17px 0 12px;
+  color: #f8fafc;
+}
+
+.section-heading p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Homepage occasion cards — separate from greeting designs */
+
+.occasions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.home-occasion-card {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  min-height: 165px;
+  border: 1px solid #26364c;
+  background: linear-gradient(145deg, #121f33, #0d1728);
+  padding: 22px;
+  border-radius: 17px;
+  color: #f8fafc;
+  transition: .25s ease;
+}
+
+.home-occasion-card:hover,
+.home-occasion-card.selected {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  background: linear-gradient(145deg, #172c45, #10213a);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
+}
+
+.home-occasion-card.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #38bdf8;
+  color: #061323;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.occasion-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  margin-bottom: 17px;
+  background: rgba(56, 189, 248, .11);
+  color: #7dd3fc;
+}
+
+.home-occasion-card h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.home-occasion-card p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.selected-message {
+  margin: 25px auto 0;
+  text-align: center;
+  color: #7dd3fc;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+/* How it works */
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.how-card {
+  border: 1px solid #26364c;
+  border-radius: 15px;
+  padding: 27px;
+  background: linear-gradient(145deg, #101a2c, #0d1727);
+  transition: .25s ease;
+}
+
+.how-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, .45);
+}
+
+.step-number {
+  color: #38bdf8;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.how-card h3 {
+  margin: 14px 0 9px;
+  color: #f1f5f9;
+  font-size: 17px;
+}
+
+.how-card p {
+  color: #94a3b8;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+/* About banner */
+
+.income-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  border: 1px solid rgba(56, 189, 248, .23);
+  background:
+    radial-gradient(ellipse at 90% 20%, rgba(233, 201, 130, .08), transparent 45%),
+    linear-gradient(110deg, #10243a, #10182c);
+  border-radius: 20px;
+  padding: 38px;
+}
+
+.income-banner h2 {
+  margin: 15px 0 10px;
+  color: #f8fafc;
+  font-size: clamp(22px, 3vw, 29px);
+  letter-spacing: -.7px;
+}
+
+.income-banner p {
+  max-width: 650px;
+  margin: 0;
+  color: #a3b2c8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: 45px;
+  padding: 30px 0;
+  border-top: 1px solid rgba(148, 163, 184, .12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #74849b;
+  font-size: 12px;
+}
+
+.footer strong {
+  color: #38bdf8;
+}
+
+.footer-admin {
+  display: flex;
+  align-items: center;
+}
+
+.footer-admin .secondary-btn {
+  padding: 9px 13px;
+  font-size: 12px;
+}
+
+/* =========================================
+   STUDIO — BASE LAYOUT
+========================================= */
+
+.studio-page {
+  min-height: 100vh;
+  padding: 25px 7%;
+  color: #e2e8f0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, .12), transparent 40%),
+    #080e1b;
+}
+
+.studio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px 0 35px;
+  border-bottom: 1px solid rgba(148, 163, 184, .09);
+}
+
+.studio-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #cbd5e1;
+  background: transparent;
+  border: 1px solid #26364b;
+  padding: 11px 17px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.studio-back:hover {
+  color: #38bdf8;
+  border-color: #38bdf8;
+  transform: translateX(-3px);
+}
+
+.studio-brand {
+  font-size: 19px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.studio-brand span {
+  color: #38bdf8;
+  margin-left: 5px;
+  font-weight: 500;
+}
+
+.studio-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  margin-right: 7px;
+  border-radius: 8px;
+  color: #07111e;
+  background: #38bdf8;
+  font-weight: 900;
+}
+
+.studio-secure {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.studio-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 50px auto 65px;
+}
+
+.studio-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.studio-heading h1 {
+  font-size: clamp(34px, 5vw, 57px);
+  line-height: 1.15;
+  color: #f8fafc;
+  margin: 0 0 15px;
+  letter-spacing: -2px;
+}
+
+.studio-heading h1 span {
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.studio-heading p {
+  max-width: 540px;
+  margin: 18px auto 0;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  gap: 35px;
+  max-width: 1320px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.studio-form {
+  background: linear-gradient(145deg, #111e32, #0d1727);
+  border: 1px solid rgba(148, 163, 184, .15);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+}
+
+.studio-form h2 {
+  font-size: 21px;
+  color: #f8fafc;
+  margin: 0 0 27px;
+}
+
+.studio-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.form-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, .12);
+  border-radius: 12px;
+}
+
+.studio-form-heading h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+}
+
+.studio-form-heading p {
+  margin: 0;
+  color: #8494aa;
+  font-size: 12px;
+}
+
+.studio-form label {
+  display: block;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 22px 0 9px;
+}
+
+.studio-form input,
+.studio-form select,
+.studio-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  border-radius: 9px;
+  border: 1px solid #293b52;
+  background: #091321;
+  color: #f8fafc;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.studio-form input::placeholder,
+.studio-form textarea::placeholder {
+  color: #64748b;
+}
+
+.studio-form input:focus,
+.studio-form select:focus,
+.studio-form textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, .1);
+}
+
+.studio-form textarea {
+  resize: vertical;
+  min-height: 125px;
+  line-height: 1.6;
+}
+
+.studio-form select {
+  cursor: pointer;
+}
+
+.studio-form small {
+  display: block;
+  text-align: right;
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.studio-character-count {
+  color: #71839b;
+  text-align: right;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.studio-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.studio-label-row label {
+  margin: 0 0 12px;
+}
+
+.studio-label-row span {
+  color: #38bdf8;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* Occasion selector inside Studio */
+
+.occasion-select-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin: 13px 0 26px;
+}
+
+.studio-occasion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 65px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: 13px;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, .035);
+  text-align: left;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.studio-occasion:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, .07);
+  transform: translateY(-2px);
+}
+
+.studio-occasion.active {
+  border-color: #38bdf8;
+  color: white;
+  background: rgba(56, 189, 248, .11);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, .12);
+}
+
+.studio-occasion-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, .1);
+}
+
+.studio-occasion > span:nth-child(2) {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.occasion-selected {
+  margin-left: auto;
+  color: #38bdf8;
+  font-weight: 800;
+}
+
+/* Theme options */
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.theme-choice {
+  border: 1px solid #26364b;
+  background: #091321;
+  color: #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 5px 11px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  transition: .2s;
+}
+
+.theme-choice:hover,
+.theme-choice.active {
+  border-color: #38bdf8;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, .09);
+}
+
+.theme-choice span {
+  width: 100%;
+  min-height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.theme-swatch {
+  width: 100%;
+  min-height: 65px;
+}
+
+.theme-choice strong {
+  font-size: 12px;
+}
+
+.theme-choice small {
+  color: #8494aa;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* Studio continue button */
+
+.studio-continue {
+  width: 100%;
+  margin-top: 30px;
+  padding: 15px 20px;
+  min-height: 51px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #38bdf8, #60a5fa);
+  color: #07111e;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 9px 25px rgba(56, 189, 248, .12);
+}
+
+.studio-continue:hover {
+  background: linear-gradient(100deg, #7dd3fc, #93c5fd);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(56, 189, 248, .18);
+}
+
+.studio-footnote {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #71839b;
+  font-size: 11px;
+  margin: 15px 0 0;
+}
+
+/* =========================================
+   STUDIO PREVIEW
+========================================= */
+
+.preview-section {
+  position: sticky;
+  top: 25px;
+  min-width: 0;
+  padding: 25px;
+  background: linear-gradient(145deg, #111e32, #0d1727);
+  border: 1px solid rgba(148, 163, 184, .15);
+  border-radius: 18px;
+}
+
+.preview-label {
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.preview-header > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.preview-live-dot {
+  width: 8px;
+  height: 8px;
+  background: #34d399;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #34d399;
+}
+
+.preview-status {
+  color: #7dd3fc;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.greeting-preview {
+  min-height: 440px;
+  padding: 35px 25px;
+  border: 1px solid;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+}
+
+.preview-occasion {
+  color: #cbd5e1;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin: 22px 0;
+}
+
+.greeting-preview h2 {
+  font-size: clamp(25px, 3vw, 35px);
+  margin: 5px 0 20px;
+  line-height: 1.3;
+}
+
+.preview-message {
+  max-width: 390px;
+  color: #e2e8f0;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.preview-signature {
+  color: #cbd5e1;
+  line-height: 1.8;
+  margin: 25px 0;
+  font-size: 13px;
+}
+
+.preview-signature strong {
+  color: #fff;
+  font-size: 17px;
+}
+
+.preview-brand {
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-top: 25px;
+}
+
+.preview-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px auto;
+  max-width: 400px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.preview-note svg {
+  flex-shrink: 0;
+  color: #38bdf8;
+}
+
+.preview-tip {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  background: rgba(56, 189, 248, .06);
+  border: 1px solid rgba(56, 189, 248, .14);
+  border-radius: 11px;
+  padding: 16px;
+  color: #38bdf8;
+}
+
+.preview-tip strong {
+  display: block;
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+.preview-tip p {
+  color: #8494aa;
+  font-size: 11px;
+  margin: 5px 0 0;
+}
+
+/* =========================================
+   PREMIUM GREETING CARD PREVIEW
+========================================= */
+
+.beautiful-card {
+  min-height: 520px;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid;
+  border-radius: 17px;
+  padding: 48px 28px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, .3),
+    inset 0 0 50px rgba(255, 255, 255, .025);
+}
+
+.beautiful-card::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 25%, transparent);
+  border-radius: 11px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.beautiful-card::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 12%, transparent);
+  box-shadow:
+    0 0 0 20px color-mix(in srgb, var(--card-accent) 4%, transparent),
+    0 0 0 45px color-mix(in srgb, var(--card-accent) 3%, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.card-glow {
+  position: absolute;
+  top: -100px;
+  width: 300px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--card-accent);
+  opacity: .09;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.card-decoration {
+  position: absolute;
+  font-size: 23px;
+  pointer-events: none;
+}
+
+.decoration-1 { top: 12%; left: 13%; }
+.decoration-2 { top: 22%; right: 12%; font-size: 17px; }
+.decoration-3 { bottom: 19%; left: 12%; }
+.decoration-4 { bottom: 12%; right: 13%; font-size: 27px; }
+.decoration-5 { top: 48%; left: 6%; font-size: 14px; }
+.decoration-6 { top: 48%; right: 6%; font-size: 14px; }
+
+.card-top-icon {
+  margin-bottom: 20px;
+}
+
+.card-small-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #94a3b8;
+}
+
+.card-occasion-icon {
+  margin-top: 30px;
+}
+
+.card-occasion {
+  margin-top: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.card-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0;
+  width: 65%;
+  justify-content: center;
+}
+
+.card-divider span,
+.card-bottom span {
+  height: 1px;
+  flex: 1;
+  max-width: 65px;
+  background: color-mix(in srgb, var(--card-accent) 40%, transparent);
+}
+
+.card-recipient {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3vw, 37px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--card-accent);
+  margin: 0 0 20px;
+}
+
+.card-message {
+  max-width: 390px;
+  color: #e2e8f0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-signature {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 28px;
+  color: #aab8ca;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.card-signature strong {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 60%;
+  margin-top: 35px;
+}
+
+.card-brand {
+  margin-top: 22px;
+  color: #71839b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Full preview overlay */
+
+.full-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px 25px;
+  background: rgba(3, 8, 18, .96);
+  backdrop-filter: blur(15px);
+}
+
+.close-full-preview {
+  position: fixed;
+  top: 22px;
+  right: 25px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #334155;
+  color: #fff;
+  background: #172337;
+  cursor: pointer;
+}
+
+.full-preview-content {
+  width: min(600px, 100%);
+  text-align: center;
+}
+
+.full-preview-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #38bdf8;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.full-preview-content .beautiful-card {
+  min-height: 540px;
+}
+
+.full-preview-content > p {
+  color: #aab8ca;
+  font-size: 13px;
+  margin: 22px 0;
+}
+
+.full-preview-content .studio-continue {
+  max-width: 250px;
+  margin: auto;
+}
+
+/* =========================================
+   OCCASION-SPECIFIC GREETING DESIGNS
+   IMPORTANT: These are NOT homepage cards.
+========================================= */
+
+.occasion-card {
+  position: relative;
+  width: 100%;
+  min-height: 590px;
+  overflow: hidden;
+  border: 1px solid var(--occasion-accent);
+  border-radius: 22px;
+  padding: 35px 25px;
+  color: white;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, .3);
+  isolation: isolate;
+}
+
+.occasion-card-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: -150px;
+  left: calc(50% - 150px);
+  border-radius: 50%;
+  background: var(--occasion-accent);
+  opacity: .13;
+  filter: blur(65px);
+  z-index: -1;
+}
+
+.occasion-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.occasion-card-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--occasion-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.occasion-card-label {
+  margin-top: 43px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--occasion-secondary);
+}
+
+.occasion-card-emblem {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-top: 20px;
+  border: 1px solid var(--occasion-accent);
+  border-radius: 50%;
+  color: var(--occasion-accent);
+  background: rgba(255, 255, 255, .07);
+  box-shadow: 0 0 35px color-mix(in srgb, var(--occasion-accent), transparent 75%);
+}
+
+.occasion-card-heading {
+  margin: 23px 0 8px;
+  color: var(--occasion-accent);
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 37px);
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+
+.occasion-card-subtitle {
+  color: rgba(255, 255, 255, .85);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+.occasion-card-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 27px 0;
+  color: var(--occasion-accent);
+}
+
+.occasion-card-divider span {
+  display: block;
+  width: 65px;
+  height: 1px;
+  background: var(--occasion-accent);
+  opacity: .6;
+}
+
+.occasion-card-recipient {
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.occasion-card-message {
+  max-width: 340px;
+  min-height: 55px;
+  color: rgba(255, 255, 255, .9);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.occasion-card-signature {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 26px;
+  color: rgba(255, 255, 255, .75);
+  font-size: 12px;
+}
+
+.occasion-card-signature strong {
+  color: var(--occasion-accent);
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.occasion-card-footer {
+  margin-top: 36px;
+  color: var(--occasion-secondary);
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.occasion-card-footer span {
+  margin-left: 5px;
+}
+
+.occasion-symbols {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.occasion-symbol {
+  position: absolute;
+  font-size: 24px;
+  color: var(--occasion-accent);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .2));
+}
+
+.symbol-1 { top: 13%; left: 8%; }
+.symbol-2 { top: 25%; right: 8%; }
+.symbol-3 { top: 48%; left: 5%; }
+.symbol-4 { top: 65%; right: 7%; }
+.symbol-5 { bottom: 13%; left: 12%; }
+.symbol-6 { bottom: 9%; right: 13%; }
+
+.occasion-card-christmas {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, .12) 1px, transparent 2px),
+    radial-gradient(circle at 90% 30%, rgba(255, 255, 255, .1) 1px, transparent 2px),
+    linear-gradient(145deg, #073b32, #12624a 55%, #153c37) !important;
+  background-size: 35px 35px, 45px 45px, cover;
+}
+
+.occasion-card-valentine .occasion-card-emblem {
+  border-radius: 24px 24px 50% 50%;
+  transform: rotate(-5deg);
+}
+
+.occasion-card-anniversary .occasion-card-brand {
+  letter-spacing: 3px;
+}
+
+.occasion-card-anniversary .occasion-card-heading,
+.occasion-card-valentine .occasion-card-heading {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.occasion-card-birthday .occasion-card-emblem {
+  border-radius: 22px;
+}
+
+.occasion-card-congratulations .occasion-card-emblem {
+  border-radius: 18px;
+  transform: rotate(-5deg);
+}
+
+.occasion-card-other .occasion-card-emblem {
+  border-radius: 50%;
+  border-style: dashed;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+  .studio-page {
+    padding: 18px 5%;
+  }
+
+  .studio-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .preview-section {
+    position: static;
+  }
+
+  .studio-heading {
+    margin-top: 35px;
+    margin-bottom: 40px;
+  }
+
+  .studio-secure {
+    display: none;
+  }
+
+  .beautiful-card {
+    min-height: 490px;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(100% - 32px, 560px);
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-cta {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 75px 0 65px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .occasions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .home-occasion-card {
+    padding: 17px;
+    min-height: 150px;
+  }
+
+  .home-occasion-card .occasion-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 13px;
+  }
+
+  .how-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .income-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 25px;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 650px) {
+  .occasion-card {
+    min-height: 540px;
+    padding: 28px 17px;
+  }
+
+  .occasion-card-label {
+    margin-top: 34px;
+  }
+
+  .occasion-card-heading {
+    font-size: 27px;
+  }
+
+  .occasion-select-grid {
+    gap: 8px;
+  }
+
+  .studio-occasion {
+    min-height: 59px;
+    padding: 9px;
+    gap: 7px;
+  }
+
+  .studio-occasion > span:nth-child(2) {
+    font-size: 11px;
+  }
+
+  .occasion-card-message {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .studio-page {
+    padding: 15px;
+  }
+
+  .studio-header {
+    padding-bottom: 20px;
+  }
+
+  .studio-brand {
+    font-size: 15px;
+  }
+
+  .studio-back {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .studio-form,
+  .preview-section {
+    padding: 20px 15px;
+  }
+
+  .studio-form {
+    padding: 21px 15px;
+  }
+
+  .theme-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .theme-choice {
+    font-size: 10px;
+  }
+
+  .greeting-preview {
+    min-height: 390px;
+    padding: 25px 15px;
+  }
+
+  .occasion-select-grid {
+    gap: 7px;
+  }
+
+  .studio-occasion {
+    font-size: 10px;
+    gap: 6px;
+    padding: 9px 6px;
+  }
+
+  .beautiful-card {
+    min-height: 440px;
+    padding: 40px 22px 28px;
+  }
+
+  .card-message {
+    font-size: 14px;
+  }
+
+  .card-small-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .decoration-1 { left: 8%; }
+  .decoration-2 { right: 8%; }
+
+  .hero h1 {
+    font-size: clamp(40px, 12vw, 55px);
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .income-banner {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 390px) {
+  .occasions {
+    grid-template-columns: 1fr;
+  }
+
+  .home-occasion-card {
+    min-height: 125px;
+  }
+
+  .occasion-card {
+    min-height: 520px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-cta {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
