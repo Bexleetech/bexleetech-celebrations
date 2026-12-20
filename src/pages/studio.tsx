@@ -264,6 +264,8 @@ export default function Studio() {
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([])
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('')
   const [paymentMethodsLoading, setPaymentMethodsLoading] = useState(true)
+  const [isAdmin, setIsAdmin] = useState(false)
+  const [isAdminChecking, setIsAdminChecking] = useState(true)
   const [paymentRequestId, setPaymentRequestId] = useState<string | null>(null)
   const [transactionReference, setTransactionReference] = useState('')
   const [paymentStatus, setPaymentStatus] = useState('')
@@ -289,6 +291,32 @@ export default function Studio() {
   const selectedMethod = paymentMethods.find(
     method => method.method_code === selectedPaymentMethod,
   )
+
+  // Check whether the current signed-in user is an authorised administrator.
+  useEffect(() => {
+    let active = true
+
+    const checkAdminAccess = async () => {
+      const { data, error } = await supabase.rpc('is_app_admin')
+
+      if (!active) return
+
+      if (error) {
+        console.error('Admin access check error:', error)
+        setIsAdmin(false)
+      } else {
+        setIsAdmin(data === true)
+      }
+
+      setIsAdminChecking(false)
+    }
+
+    void checkAdminAccess()
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   // Load available payment methods.
   useEffect(() => {
@@ -480,7 +508,7 @@ export default function Studio() {
       return
     }
 
-    if (!selectedPaymentMethod) {
+    if (!isAdmin && !selectedPaymentMethod) {
       setPaymentError('Please select an available payment method.')
       return
     }
@@ -490,6 +518,29 @@ export default function Studio() {
     setPaymentBusy(true)
 
     try {
+      if (isAdmin) {
+        const { data, error } = await supabase.rpc(
+          'create_admin_greeting',
+          {
+            recipient_name_input: recipient.trim(),
+            sender_name_input: sender.trim(),
+            occasion_input: occasionId,
+            message_input: message.trim(),
+            music_track_input: selectedTrack,
+          },
+        )
+
+        if (error) throw error
+
+        if (!data) {
+          throw new Error('Supabase did not return a greeting share code.')
+        }
+
+        setShareLink(`${window.location.origin}/greeting/${data}`)
+        setCopied(false)
+        return
+      }
+
       const { data, error } = await supabase.rpc(
         'create_payment_request',
         {
@@ -1266,9 +1317,30 @@ export default function Studio() {
             Preview my greeting <Eye size={18} />
           </button>
 
-          {!paymentRequestId && (
+          {!isAdminChecking && !paymentRequestId && (
             <>
-              <div className="payment-panel">
+              {isAdmin ? (
+                <div className="payment-panel">
+                  <div className="payment-heading">
+                    <ShieldCheck size={20} />
+                    Administrator access
+                  </div>
+                  <p>
+                    Your administrator account can create greetings without payment.
+                    Customer payments remain unchanged.
+                  </p>
+                  <button
+                    type="button"
+                    className="studio-continue"
+                    onClick={saveGreeting}
+                    disabled={paymentBusy}
+                  >
+                    {paymentBusy ? 'Creating greeting...' : 'Create greeting for free'}
+                    <ArrowRight size={18} />
+                  </button>
+                </div>
+              ) : (
+                <div className="payment-panel">
                 <div className="payment-heading">
                   <ShieldCheck size={20} />
                   Secure your greeting
@@ -1396,7 +1468,8 @@ export default function Studio() {
                   {paymentBusy ? 'Preparing payment...' : 'Continue to payment'}
                   <ArrowRight size={18} />
                 </button>
-              </div>
+                </div>
+              )}
             </>
           )}
 
@@ -1504,7 +1577,9 @@ export default function Studio() {
             >
               <div className="share-result-heading">
                 <Check size={19} />
-                Payment approved! Your greeting is ready.
+                {isAdmin
+                  ? 'Your greeting is ready!'
+                  : 'Payment approved! Your greeting is ready.'}
               </div>
 
               <p>
